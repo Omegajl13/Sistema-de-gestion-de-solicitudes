@@ -3,6 +3,8 @@
 use App\Http\Controllers\PublicRequestController;
 use App\Http\Controllers\TrackingController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\ServiceRequestController as AdminServiceRequestController;
+use App\Http\Controllers\Auth\LoginController;
 
 // ---------- Zona pública ----------
 Route::get('/', [PublicRequestController::class, 'create'])->name('requests.create');
@@ -19,3 +21,28 @@ Route::get('/consulta', [TrackingController::class, 'form'])->name('tracking.for
 Route::post('/consulta', [TrackingController::class, 'search'])
     ->middleware('throttle:tracking')
     ->name('tracking.search');
+
+    // ---------- Autenticación ----------
+Route::middleware('guest')->group(function () {
+    Route::get('/admin/login', [LoginController::class, 'create'])->name('login');
+
+    Route::post('/admin/login', [LoginController::class, 'store'])
+        ->middleware('throttle:login')
+        ->name('login.store');
+});
+
+// ---------- Panel de administración (requiere sesión) ----------
+Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+    Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+
+    Route::get('/solicitudes', [AdminServiceRequestController::class, 'index'])
+        ->name('requests.index');
+
+    Route::get('/solicitudes/{serviceRequest}', [AdminServiceRequestController::class, 'show'])
+        ->whereNumber('serviceRequest')
+        ->name('requests.show');
+
+    Route::patch('/solicitudes/{serviceRequest}/estado', [AdminServiceRequestController::class, 'updateStatus'])
+        ->whereNumber('serviceRequest')
+        ->name('requests.status');
+});
