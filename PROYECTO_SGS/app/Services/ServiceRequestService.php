@@ -5,6 +5,8 @@ namespace App\Services;
 use App\Enums\RequestStatus;
 use App\Models\ServiceRequest;
 use Illuminate\Support\Facades\DB;
+use App\Models\User;
+use Illuminate\Validation\ValidationException;
 
 class ServiceRequestService
 {
@@ -27,6 +29,41 @@ class ServiceRequestService
             return $serviceRequest;
         });
     }
+
+    /**
+ * Cambia el estado y registra el historial en una sola transacción.
+ */
+public function changeStatus(
+    ServiceRequest $serviceRequest,
+    RequestStatus $to,
+    User $author,
+    ?string $note
+): ServiceRequest {
+    return DB::transaction(function () use ($serviceRequest, $to, $author, $note) {
+        // lockForUpdate: bloquea la fila para que dos administradores
+        // no cambien el estado al mismo tiempo (condición de carrera).
+        $locked = ServiceRequest::lockForUpdate()->findOrFail($serviceRequest->id);
+        $from   = $locked->status;
+
+        if (! $from->canTransitionTo($to)) {
+            throw ValidationException::withMessages([
+                'to_status' => "No se puede pasar de «{$from->label()}» a «{$to->label()}».",
+            ]);
+        }
+
+        $locked->status = $to;
+        $locked->save();
+
+        $locked->histories()->create([
+            'from_status' => $from,
+            'to_status'   => $to,
+            'user_id'     => $author->id, // viene de la sesión, NUNCA del formulario
+            'note'        => $note,
+        ]);
+
+        return $locked;
+    });
+}
 
    
     private function generateTrackingCode(): string
