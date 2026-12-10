@@ -5,6 +5,7 @@ use App\Http\Controllers\TrackingController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\ServiceRequestController as AdminServiceRequestController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Admin\DashboardController;
 
 // ---------- Zona pública ----------
 Route::get('/', [PublicRequestController::class, 'create'])->name('requests.create');
@@ -46,3 +47,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
         ->whereNumber('serviceRequest')
         ->name('requests.status');
 });
+Route::get('/indicadores', DashboardController::class)->name('dashboard');
+Route::get('/indicadores', DashboardController::class)
+    ->middleware('can:view-dashboard')
+    ->name('dashboard');

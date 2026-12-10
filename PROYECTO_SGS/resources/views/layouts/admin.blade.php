@@ -12,7 +12,9 @@
             <div class="flex items-center gap-6">
                 <span class="font-bold text-indigo-700">{{ config('app.name') }} · Admin</span>
                 <a href="{{ route('admin.requests.index') }}" class="text-sm font-medium hover:text-indigo-700">Solicitudes</a>
-                {{-- El enlace al dashboard se agrega en el Paso 5 --}}
+                @can('view-dashboard')
+    <a href="{{ route('admin.dashboard') }}" class="text-sm font-medium hover:text-indigo-700">Indicadores</a>
+@endcan
             </div>
             <div class="flex items-center gap-3 text-sm">
                 <span class="text-gray-600">{{ auth()->user()->name }}</span>
