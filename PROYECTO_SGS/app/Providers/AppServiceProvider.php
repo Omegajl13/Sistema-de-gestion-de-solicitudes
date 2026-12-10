@@ -7,6 +7,9 @@ use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
+use App\Models\User;
+use Illuminate\Support\Facades\Gate;
+
 
 
 class AppServiceProvider extends ServiceProvider
@@ -31,6 +34,8 @@ class AppServiceProvider extends ServiceProvider
                 Limit::perHour(20)->by($request->ip()),
             ];
         });
+
+        Gate::define('view-dashboard', fn (User $user) => $user->isAdmin());
 
         // Consulta pública: máx. 10 intentos por minuto por IP
         RateLimiter::for('tracking', function (Request $request) {
