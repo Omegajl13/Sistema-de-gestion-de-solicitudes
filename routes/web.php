@@ -23,7 +23,7 @@ Route::post('/consulta', [TrackingController::class, 'search'])
     ->middleware('throttle:tracking')
     ->name('tracking.search');
 
-    // ---------- Autenticación ----------
+// ---------- Autenticación ----------
 Route::middleware('guest')->group(function () {
     Route::get('/admin/login', [LoginController::class, 'create'])->name('login');
 
@@ -51,11 +51,3 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
         ->whereNumber('serviceRequest')
         ->name('requests.status');
 });
-
-Route::prefix('solicitud')->name('requests.')->group(function () {
-    Route::get('/', [PublicRequestController::class, 'create'])->name('create');
-    Route::post('/', [PublicRequestController::class, 'store'])->name('store');
-    Route::get('/solicitud/confirmacion', [PublicRequestController::class, 'confirmation'])
-    ->name('requests.confirmation');
-});
-
