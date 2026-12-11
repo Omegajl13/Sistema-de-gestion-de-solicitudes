@@ -36,6 +36,10 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 
+    Route::get('/indicadores', DashboardController::class)
+        ->middleware('can:view-dashboard')
+        ->name('dashboard');
+
     Route::get('/solicitudes', [AdminServiceRequestController::class, 'index'])
         ->name('requests.index');
 
@@ -47,7 +51,4 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
         ->whereNumber('serviceRequest')
         ->name('requests.status');
 });
-Route::get('/indicadores', DashboardController::class)->name('dashboard');
-Route::get('/indicadores', DashboardController::class)
-    ->middleware('can:view-dashboard')
-    ->name('dashboard');
+
