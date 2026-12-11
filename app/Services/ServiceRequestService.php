@@ -80,4 +80,14 @@ public function changeStatus(
 
         return $code;
     }
+    public function findRecentDuplicate(array $data, int $minutes = 5): ?ServiceRequest
+{
+    return ServiceRequest::query()
+        ->where('identification', $data['identification'])
+        ->where('invoice_number', $data['invoice_number'] ?? null)
+        ->where('description', $data['description'])
+        ->where('created_at', '>=', now()->subMinutes($minutes))
+        ->latest('id')
+        ->first();
+}
 }

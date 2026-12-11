@@ -38,7 +38,11 @@
                 <dd class="font-semibold text-gray-800">{{ $serviceRequest->identification }}</dd>
             </div>
         </dl>
-
+    @if (session('info'))
+    <div class="mb-4 p-4 bg-amber-50 border border-amber-300 text-amber-800 rounded-lg">
+        {{ session('info') }}
+    </div>
+@endif
         <p class="mb-6 text-sm text-gray-600">
             Para consultar necesitará este código y su número de identificación.
         </p>

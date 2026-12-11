@@ -15,7 +15,8 @@
 @endif
 
 <form method="POST" action="{{ route('requests.store') }}" class="space-y-8 rounded-lg bg-white p-6 shadow">
-    @csrf
+   @csrf
+<input type="hidden" name="submission_token" value="{{ (string) Str::uuid() }}">
 
     <fieldset class="space-y-4">
         <legend class="mb-2 text-lg font-semibold">Sus datos</legend>

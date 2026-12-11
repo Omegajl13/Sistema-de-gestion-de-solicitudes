@@ -190,6 +190,18 @@ request_status_histories
 - Dominio elegido: **postventa de una empresa de venta de equipos electrónicos**.
 - Las consultas de búsqueda usan `ILIKE` y el tablero `to_char`, propios de PostgreSQL (en MySQL serían `LIKE` y `DATE_FORMAT`).
 
+- **Deduplicación de solicitudes**: para prevenir duplicados accidentales por
+  doble envío, refresco o retroceso del navegador, el sistema detecta como
+  duplicada una solicitud si coincide en identificación, número de factura y
+  descripción con otra creada en los últimos 5 minutos. En ese caso devuelve
+  el código de seguimiento de la solicitud existente sin crear una nueva.
+
+- **Misma factura, distintas solicitudes**: se permite registrar varias
+  solicitudes sobre el mismo número de factura (por ejemplo, garantía y
+  devolución del mismo producto), porque representan casos de negocio
+  distintos. Solo se considera duplicado cuando todos los campos clave
+  coinciden y la creación es reciente.
+
 ---
 
 ## Seguridad (OWASP Top 10)
@@ -239,7 +251,6 @@ La búsqueda de la bandeja (`ILIKE`) y el tablero (`to_char`) usan funciones de 
 
 ## Mejoras previstas
 
-- Contenerización completa del entorno (`docker-compose`). [QUITAR si ya agregó el Dockerfile]
 - Exportación de la bandeja y de reportes a Excel/PDF.
 - Notificaciones por correo al cliente cuando cambie el estado.
 - Asignación de casos por agente, con *Policies* por recurso.
