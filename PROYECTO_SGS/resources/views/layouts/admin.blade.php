@@ -6,12 +6,21 @@
     <title>@yield('title', 'Panel') · {{ config('app.name') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
+    <link rel="icon" type="image/png" href="{{ asset('images/OMEGACORPLOGO.png') }}">
 </head>
 <body class="min-h-screen bg-gray-50 text-gray-900">
     <header class="border-b bg-white">
         <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
             <div class="flex items-center gap-6">
-                <span class="font-bold text-indigo-700">{{ config('app.name') }} · Admin</span>
+                <span class="flex items-center gap-2">
+    <img src="{{ asset('images/OMEGACORPLOGO.png') }}"
+         alt="Logo de {{ config('app.name') }}"
+         class="h-8 w-auto">
+    <span class="bg-linear-to-r from-neon to-plasma bg-clip-text font-bold tracking-wide text-transparent">
+        {{ config('app.name') }} · Admin
+    </span>
+    <span class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-slate-300">Admin</span>
+</span>
                 <a href="{{ route('admin.requests.index') }}" class="text-sm font-medium hover:text-indigo-700">Solicitudes</a>
                 @can('view-dashboard')
     <a href="{{ route('admin.dashboard') }}" class="text-sm font-medium hover:text-indigo-700">Indicadores</a>
