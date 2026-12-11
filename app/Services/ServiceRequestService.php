@@ -14,7 +14,7 @@ class ServiceRequestService
     public function create(array $data): ServiceRequest
     {
         return DB::transaction(function () use ($data) {
-            $serviceRequest = new ServiceRequest($data); // solo campos de $fillable
+            $serviceRequest = new ServiceRequest($data); 
             $serviceRequest->tracking_code = $this->generateTrackingCode();
             $serviceRequest->status = RequestStatus::Received;
             $serviceRequest->save();
@@ -22,7 +22,7 @@ class ServiceRequestService
             $serviceRequest->histories()->create([
                 'from_status' => null,
                 'to_status'   => RequestStatus::Received,
-                'user_id'     => null, // lo creó el sistema (alta pública)
+                'user_id'     => null, 
                 'note'        => 'Solicitud registrada por el cliente.',
             ]);
 
@@ -30,9 +30,7 @@ class ServiceRequestService
         });
     }
 
-    /**
- * Cambia el estado y registra el historial en una sola transacción.
- */
+
 public function changeStatus(
     ServiceRequest $serviceRequest,
     RequestStatus $to,
@@ -40,8 +38,7 @@ public function changeStatus(
     ?string $note
 ): ServiceRequest {
     return DB::transaction(function () use ($serviceRequest, $to, $author, $note) {
-        // lockForUpdate: bloquea la fila para que dos administradores
-        // no cambien el estado al mismo tiempo (condición de carrera).
+        
         $locked = ServiceRequest::lockForUpdate()->findOrFail($serviceRequest->id);
         $from   = $locked->status;
 
@@ -57,7 +54,7 @@ public function changeStatus(
         $locked->histories()->create([
             'from_status' => $from,
             'to_status'   => $to,
-            'user_id'     => $author->id, // viene de la sesión, NUNCA del formulario
+            'user_id'     => $author->id, 
             'note'        => $note,
         ]);
 
@@ -68,8 +65,7 @@ public function changeStatus(
    
     private function generateTrackingCode(): string
     {
-        $alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 32 caracteres
-
+        $alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; 
         do {
             $suffix = '';
             for ($i = 0; $i < 8; $i++) {

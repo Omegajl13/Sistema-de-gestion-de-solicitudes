@@ -12,7 +12,7 @@ Aplicación web de gestión de solicitudes de postventa para una empresa de vent
 |---|---|
 | **URL desplegada** | [https://omegacorp-sistema-de-gestion-de.onrender.com] |
 | **Panel de administración** | [https://omegacorp-sistema-de-gestion-de.onrender.com/admin/login]|
-| **Video explicativo** | [COMPLETAR ENLACE](https://COMPLETAR) |
+| **Video explicativo** | [https://drive.google.com/file/d/1Zob6viaAQY9N0jNmCd2BKcld0b9pr6gy/view?usp=sharing] |
 | **Repositorio** | [https://github.com/Omegajl13/Sistema-de-gestion-de-solicitudes] |
 
 ---
