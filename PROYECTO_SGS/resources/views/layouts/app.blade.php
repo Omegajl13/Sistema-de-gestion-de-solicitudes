@@ -12,10 +12,22 @@
             <a href="{{ route('requests.create') }}" class="text-lg font-bold text-indigo-700">
                 {{ config('app.name') }}
             </a>
-            <div class="flex gap-4 text-sm font-medium">
-                <a href="{{ route('requests.create') }}" class="hover:text-indigo-700">Registrar solicitud</a>
-                <a href="{{ route('tracking.form') }}" class="hover:text-indigo-700">Consultar estado</a>
-            </div>
+            <div class="flex items-center gap-4 text-sm font-medium">
+    <a href="{{ route('requests.create') }}" class="hover:text-indigo-700">Registrar solicitud</a>
+    <a href="{{ route('tracking.form') }}" class="hover:text-indigo-700">Consultar estado</a>
+
+    @auth
+        <a href="{{ route('admin.requests.index') }}"
+           class="rounded-md border border-indigo-600 px-3 py-1 text-indigo-700 hover:bg-indigo-50">
+            Ir al panel
+        </a>
+    @else
+        <a href="{{ route('login') }}"
+           class="rounded-md border border-gray-300 px-3 py-1 text-gray-700 hover:bg-gray-100">
+            Acceso personal
+        </a>
+    @endauth
+</div>
         </nav>
     </header>
 
