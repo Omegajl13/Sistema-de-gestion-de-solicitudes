@@ -6,6 +6,7 @@ use App\Http\Requests\StoreServiceRequestRequest;
 use App\Models\Category;
 use App\Models\ProductType;
 use App\Services\ServiceRequestService;
+use App\Models\ServiceRequest;
 
 class PublicRequestController extends Controller
 {
@@ -28,14 +29,19 @@ class PublicRequestController extends Controller
         return redirect()->route('requests.confirmation');
     }
 
-    public function confirmation()
-    {
-        $code = session('last_tracking_code');
+   public function confirmation()
+{
+    $code = session('last_tracking_code');
 
-        if (! $code) {
-            return redirect()->route('requests.create');
-        }
-
-        return view('public.confirmation', ['code' => $code]);
+    if (! $code) {
+        return redirect()
+            ->route('requests.create')
+            ->with('error', 'No hay una solicitud reciente para mostrar.');
     }
+
+    $serviceRequest = ServiceRequest::where('tracking_code', $code)->firstOrFail();
+
+    // ✅ DESPUÉS (busca en public/)
+return view('public.confirmation', compact('serviceRequest'));
+}
 }

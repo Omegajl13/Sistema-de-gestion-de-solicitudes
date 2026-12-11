@@ -52,3 +52,10 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
         ->name('requests.status');
 });
 
+Route::prefix('solicitud')->name('requests.')->group(function () {
+    Route::get('/', [PublicRequestController::class, 'create'])->name('create');
+    Route::post('/', [PublicRequestController::class, 'store'])->name('store');
+    Route::get('/solicitud/confirmacion', [PublicRequestController::class, 'confirmation'])
+    ->name('requests.confirmation');
+});
+

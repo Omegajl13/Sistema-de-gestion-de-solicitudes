@@ -34,6 +34,7 @@ return new class extends Migration
         $table->timestamps();
         $table->index('created_at');
     });
+    
 }
 
 public function down(): void
