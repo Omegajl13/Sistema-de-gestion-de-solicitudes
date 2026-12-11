@@ -10,10 +10,10 @@ Aplicación web de gestión de solicitudes de postventa para una empresa de vent
 
 | | |
 |---|---|
-| **URL desplegada** | [https://COMPLETAR](https://COMPLETAR) |
-| **Panel de administración** | [https://COMPLETAR/admin/login](https://COMPLETAR/admin/login) |
+| **URL desplegada** | [https://omegacorp-sistema-de-gestion-de.onrender.com] |
+| **Panel de administración** | [https://omegacorp-sistema-de-gestion-de.onrender.com/admin/login]|
 | **Video explicativo** | [COMPLETAR ENLACE](https://COMPLETAR) |
-| **Repositorio** | [COMPLETAR URL DE GITHUB](https://COMPLETAR) |
+| **Repositorio** | [https://github.com/Omegajl13/Sistema-de-gestion-de-solicitudes] |
 
 ---
 
@@ -34,7 +34,6 @@ Son credenciales de **demostración**. El entorno desplegado solo contiene datos
 - **Base de datos:** PostgreSQL con Eloquent ORM
 - **Frontend:** Blade + Tailwind CSS 4 + Vite
 - **Gráficas:** Chart.js
-- **Tipografías:** Space Grotesk y JetBrains Mono, instaladas con npm (autoalojadas)
 - **Autenticación:** sesiones de Laravel, bcrypt
 - **Pruebas:** PHPUnit (Feature tests)
 
@@ -45,13 +44,13 @@ Son credenciales de **demostración**. El entorno desplegado solo contiene datos
 **Requisitos:** PHP 8.2+ (con `pdo_pgsql`), Composer, Node 20+, PostgreSQL.
 
 ```bash
-git clone [URL DEL REPOSITORIO]
-cd [CARPETA]
+git clone [https://github.com/Omegajl13/Sistema-de-gestion-de-solicitudes.git]
+cd [PROYECTO_SGS]
 
 composer install
 npm install
 
-cp .env.example .env        # En Windows: copy .env.example .env
+cp .env.example .env       
 php artisan key:generate
 ```
 
@@ -68,8 +67,8 @@ Luego:
 php artisan migrate --seed                          # tablas, catálogos y usuarios de prueba
 php artisan db:seed --class=DemoRequestSeeder       # (opcional) 40 solicitudes de ejemplo
 
-npm run dev           # terminal 1 (Vite)
-php artisan serve     # terminal 2 (http://127.0.0.1:8000)
+npm run dev         
+php artisan serve     
 ```
 
 **Pruebas automatizadas:**
@@ -123,7 +122,6 @@ El archivo `.env.example` contiene la plantilla **sin valores sensibles**. El ar
 - **Historial auditable:** cada transición conserva autor, fecha, estado de origen y de destino.
 - **Tablero de indicadores:** total por estado, por categoría, volumen mensual (últimos 6 meses) y tres gráficas.
 - **Roles:** el administrador accede a todo, incluido el tablero; el operador gestiona la bandeja y los estados.
-- <!-- QUITAR esta línea si no implementó la gestión de usuarios --> **Gestión de operadores:** el administrador crea usuarios operadores; el rol lo fija el servidor.
 
 ### Diseño
 
@@ -220,6 +218,7 @@ request_status_histories
 | **Gestión de secretos** | `.env` en `.gitignore`; `.env.example` sin valores reales | `.gitignore` |
 | **Exposición de información** | `APP_DEBUG=false` en producción; cabeceras `Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS y `Cache-Control: no-store` en el panel; CORS restringido al propio dominio | `SecurityHeaders`, `config/cors.php` |
 | **Auditoría** | Historial de solo inserción; el autor se toma de la sesión, nunca del formulario | `ServiceRequestService` |
+| **Deduplicación de altas** | Detecta duplicados (misma identificación, factura y descripción en 5 min) y devuelve el código existente. Riesgo residual bajo: exige conocer los tres datos exactos y limita la ventana a 5 minutos; el alta sigue bajo rate limiting | `ServiceRequestService` |
 
 ---
 
@@ -241,8 +240,8 @@ La búsqueda de la bandeja (`ILIKE`) y el tablero (`to_char`) usan funciones de 
 
 ## Despliegue
 
-- **Aplicación:** [COMPLETAR: Render / Railway / Fly.io]
-- **Base de datos:** [COMPLETAR: Neon / Railway] (PostgreSQL administrado)
+- **Aplicación:** [Render]
+- **Base de datos:** [Neon] (PostgreSQL administrado)
 - En producción se ejecuta `npm run build` (no `npm run dev`) y `php artisan migrate --force`.
 - Se configuran `APP_ENV=production`, `APP_DEBUG=false` y `SESSION_SECURE_COOKIE=true`; el proxy se declara de confianza (`trustProxies`) para que Laravel reconozca HTTPS.
 - Datos de demostración: `php artisan db:seed --class=DemoRequestSeeder` (se ejecuta una sola vez).
@@ -255,14 +254,8 @@ La búsqueda de la bandeja (`ILIKE`) y el tablero (`to_char`) usan funciones de 
 - Notificaciones por correo al cliente cuando cambie el estado.
 - Asignación de casos por agente, con *Policies* por recurso.
 - Autenticación de dos factores para administradores.
-- Edición, desactivación y restablecimiento de contraseña de usuarios del personal.
+- Gestión de usuarios del personal desde el panel.
 - Tests de búsqueda y tablero sobre PostgreSQL en integración continua.
 - Registro de auditoría de eventos de seguridad (intentos de login fallidos).
-
-## No implementado
-
-- [COMPLETAR con honestidad lo que no alcanzó a terminar.]
-
----
 
 <sub>Omega Corp · Prueba técnica Full-Stack · Diciembre de 2026</sub>
